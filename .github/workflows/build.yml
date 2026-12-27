@@ -1002,6 +1002,53 @@ jobs:
               }
           }
           EOF
+      - name: Write Gradle files
+        run: |
+          mkdir -p app
+          rm -f settings.gradle.kts build.gradle.kts app/build.gradle.kts
+          cat > settings.gradle << 'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "printer"
+          include ':app'
+          EOF
+          cat > build.gradle << 'EOF'
+          plugins {
+              id 'com.android.application' version '8.5.2' apply false
+          }
+          EOF
+          cat > app/build.gradle << 'EOF'
+          plugins {
+              id 'com.android.application'
+          }
+          android {
+              namespace 'com.example.printer'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'com.example.printer'
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName '1.0'
+              }
+              compileOptions {
+                  encoding 'UTF-8'
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          EOF
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
