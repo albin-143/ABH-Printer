@@ -1023,8 +1023,17 @@ jobs:
                   applicationId 'com.example.printer'
                   minSdk 24
                   targetSdk 34
-                  versionCode 1
-                  versionName '1.0'
+                  versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+                  versionName "1.0.${System.getenv('GITHUB_RUN_NUMBER') ?: '1'}"
+              }
+              signingConfigs {
+                  debug {
+                      storeFile file(System.getenv('KEYSTORE_FILE'))
+                      storeType 'pkcs12'
+                      storePassword System.getenv('KEYSTORE_PASSWORD')
+                      keyAlias 'abh'
+                      keyPassword System.getenv('KEYSTORE_PASSWORD')
+                  }
               }
               compileOptions {
                   encoding 'UTF-8'
@@ -1033,7 +1042,12 @@ jobs:
               }
           }
           EOF
+      - name: Restore signing key
+        run: echo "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" | base64 -d > "$RUNNER_TEMP/abh.p12"
       - run: gradle assembleDebug
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/abh.p12
+          KEYSTORE_PASSWORD: '2f9de8d87f55e13199ebf76621f71462'
       - uses: actions/upload-artifact@v4
         with:
           name: app-debug
