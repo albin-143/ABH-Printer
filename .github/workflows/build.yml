@@ -214,22 +214,6 @@ jobs:
                   });
                   l.addView(paste);
 
-                  Button paste = new Button(this);
-                  paste.setText("📋 Paste");
-                  paste.setOnClickListener(x -> {
-                      android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-                      if (cm != null && cm.hasPrimaryClip() && cm.getPrimaryClip().getItemCount() > 0) {
-                          CharSequence t = cm.getPrimaryClip().getItemAt(0).coerceToText(this);
-                          if (t != null) {
-                              clearImage();
-                              input.setText(t.toString());
-                          }
-                      } else {
-                          toast("Clipboard காலி");
-                      }
-                  });
-                  l.addView(paste);
-
                   input = new EditText(this);
                   input.setHint("Print செய்ய வேண்டிய text இங்கே type செய்யுங்க");
                   input.setMinLines(8);
